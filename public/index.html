@@ -4,264 +4,8 @@
     <meta charset="utf-8" />
     <title>เช็คระยะปลอดภัยจากชายแดน</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: system-ui, -apple-system, sans-serif;
-        margin: 0;
-        min-height: 100vh;
-        background: linear-gradient(
-          180deg,
-          #e8f5e9 0%,
-          #f5f5f5 40%,
-          #f5f5f5 100%
-        );
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-      }
-
-      .page {
-        width: 100%;
-        max-width: 540px;
-        padding: 16px;
-      }
-
-      .card {
-        background: #ffffff;
-        border-radius: 18px;
-        padding: 20px 18px 18px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      }
-
-      .logo-icon {
-        width: 84px;
-        height: 84px;
-        border-radius: 24px;
-        background: #4caf50;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-size: 40px;
-        margin: 4px auto 8px;
-      }
-
-      h1 {
-        text-align: center;
-        font-size: 22px;
-        margin: 6px 0 4px;
-      }
-
-      .subtitle {
-        text-align: center;
-        font-size: 13px;
-        color: #666;
-        margin-bottom: 18px;
-      }
-
-      label {
-        font-size: 14px;
-        font-weight: 500;
-        display: block;
-        margin-bottom: 4px;
-      }
-
-      .field {
-        margin-bottom: 12px;
-      }
-
-      input {
-        width: 100%;
-        padding: 10px 11px;
-        border: 1px solid #d0d0d0;
-        border-radius: 10px;
-        font-size: 15px;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
-      }
-
-      input:focus {
-        outline: none;
-        border-color: #4caf50;
-        box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.18);
-      }
-
-      button {
-        width: 100%;
-        padding: 11px;
-        border: none;
-        border-radius: 999px;
-        background: #2e7d32;
-        color: #fff;
-        font-size: 15px;
-        cursor: pointer;
-        margin-bottom: 8px;
-        font-weight: 500;
-        letter-spacing: 0.2px;
-      }
-
-      button:active {
-        opacity: 0.9;
-        transform: translateY(1px);
-      }
-
-      .btn-secondary {
-        background: #b0bec5;
-        color: #102027;
-      }
-
-      .btn-outline {
-        background: #e8f5e9;
-        color: #1b5e20;
-      }
-
-      .small {
-        font-size: 12px;
-        color: #777;
-        margin-top: 4px;
-        text-align: center;
-      }
-
-      .section {
-        margin-top: 20px;
-        padding-top: 16px;
-        border-top: 1px dashed #e0e0e0;
-      }
-
-      .section-title {
-        font-size: 14px;
-        font-weight: 600;
-        margin-bottom: 8px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .section-title span.icon {
-        font-size: 17px;
-      }
-
-      .result-distance {
-        font-size: 22px;
-        font-weight: 700;
-        color: #1976d2;
-      }
-
-      .risk-line {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin: 8px 0 4px;
-      }
-
-      .risk-chip {
-        display: inline-flex;
-        align-items: center;
-        padding: 3px 10px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 600;
-      }
-
-      .risk-chip.danger {
-        background: #ffebee;
-        color: #c62828;
-      }
-
-      .risk-chip.warning {
-        background: #fff8e1;
-        color: #ef6c00;
-      }
-
-      .risk-chip.safe {
-        background: #e8f5e9;
-        color: #2e7d32;
-      }
-
-      .risk-text {
-        font-size: 14px;
-        color: #444;
-        margin-top: 2px;
-      }
-
-      hr {
-        border: none;
-        border-top: 1px solid #eeeeee;
-        margin: 16px 0 14px;
-      }
-
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 6px;
-      }
-
-      .chip {
-        padding: 4px 9px;
-        border-radius: 999px;
-        font-size: 11px;
-        background: #eceff1;
-        color: #37474f;
-        border: 1px solid #cfd8dc;
-      }
-
-      .chip-strong {
-        background: #ffebee;
-        border-color: #ffcdd2;
-        color: #b71c1c;
-        font-weight: 600;
-      }
-
-      .watch-list {
-        list-style: none;
-        padding: 0;
-        margin: 4px 0 0;
-        font-size: 13px;
-        color: #424242;
-      }
-
-      .watch-list li {
-        margin-bottom: 4px;
-        display: flex;
-        gap: 6px;
-      }
-
-      .watch-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        margin-top: 6px;
-      }
-
-      .watch-dot.red {
-        background: #d32f2f;
-      }
-
-      .watch-dot.orange {
-        background: #f57c00;
-      }
-
-      .watch-dot.brown {
-        background: #6d4c41;
-      }
-
-      .footer-note {
-        margin-top: 10px;
-        font-size: 11px;
-        color: #888;
-        text-align: center;
-      }
-
-      @media (max-width: 480px) {
-        .card {
-          padding: 18px 14px 16px;
-        }
-      }
-    </style>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -311,25 +55,51 @@
         <!-- ผลลัพธ์ -->
         <div class="section" id="result" style="display: none">
           <div class="section-title">
-            <span class="icon">📍</span><span>ผลการคำนวณตำแหน่งของคุณ</span>
+            <span class="icon">📍</span>
+            <span>ผลการคำนวณตำแหน่งของคุณ</span>
           </div>
-          <p style="margin: 4px 0">
-            ตำแหน่งของคุณ (lat, lng):
-            <strong><span id="coords"></span></strong>
-          </p>
-          <p style="margin: 4px 0">
-            ชายแดนที่ใกล้ที่สุด:
-            <strong><span id="borderName"></span></strong>
-          </p>
-          <p style="margin: 4px 0 6px">
-            ระยะห่างจากชายแดน:
-            <span class="result-distance" id="distance"></span> กม.
-          </p>
 
-          <div class="risk-line">
-            <span id="riskChip" class="risk-chip safe">ปลอดภัย</span>
+          <!-- พิกัด -->
+          <div class="info-card">
+            <div class="info-label">📌 ตำแหน่งของคุณ</div>
+            <div class="info-value" id="coords">-</div>
           </div>
-          <p id="riskText" class="risk-text"></p>
+
+          <!-- การ์ดชายแดน -->
+          <div class="result-card border-card">
+            <div class="card-header">
+              <span class="dot red"></span>
+              <strong>ชายแดนที่ใกล้ที่สุด</strong>
+            </div>
+            <div class="card-body">
+              <div class="value" id="borderName">-</div>
+              <div class="distance">
+                ระยะห่าง:
+                <span id="borderDistance" class="km-number"></span> กม.
+              </div>
+            </div>
+          </div>
+
+          <!-- การ์ดจุดปะทะ -->
+          <div class="result-card conflict-card">
+            <div class="card-header">
+              <span class="dot orange"></span>
+              <strong>จุดปะทะที่ใกล้ที่สุด</strong>
+            </div>
+            <div class="card-body">
+              <div class="value" id="conflictName">-</div>
+              <div class="distance">
+                ระยะห่าง:
+                <span id="conflictDistance" class="km-number"></span> กม.
+              </div>
+            </div>
+          </div>
+
+          <!-- Risk chip -->
+          <div class="risk-display">
+            <span id="riskChip" class="risk-chip safe">ปลอดภัย</span>
+            <p id="riskText" class="risk-text safe"></p>
+          </div>
         </div>
 
         <!-- พื้นที่เฝ้าระวังแนวชายแดน -->
@@ -350,6 +120,7 @@
             <span class="chip">ตราด</span>
           </div>
 
+          <!-- แนวเฝ้าระวังระดับจังหวัด/ด่าน -->
           <ul class="watch-list">
             <li>
               <span class="watch-dot red"></span>
@@ -381,6 +152,37 @@
             </li>
           </ul>
 
+          <!-- ✅ เพิ่ม “จุดปะทะ” แบบในภาพ -->
+          <div class="section-title" style="margin-top: 14px">
+            <span class="icon">💥</span><span>จุดปะทะที่มีรายงาน </span>
+          </div>
+          <ul class="watch-list">
+            <li>
+              <span class="watch-dot red"></span>
+              <span>ปราสาทตาควาย / ปราสาทตาเมือนธม</span>
+            </li>
+            <li>
+              <span class="watch-dot red"></span>
+              <span>ภูผี – ภูมะเขือ – ช่องบก</span>
+            </li>
+            <li>
+              <span class="watch-dot red"></span>
+              <span>ช่องจอม – ช่องอานม้า</span>
+            </li>
+            <li>
+              <span class="watch-dot red"></span>
+              <span>เขาพระวิหาร – เขาสัตตะโสม</span>
+            </li>
+            <li>
+              <span class="watch-dot orange"></span>
+              <span>อ.ตาพระยา และ อ.โคกสูง จ.สระแก้ว</span>
+            </li>
+            <li>
+              <span class="watch-dot brown"></span>
+              <span>บ้านชำราก จ.ตราด</span>
+            </li>
+          </ul>
+
           <div class="footer-note">
             ข้อมูลเป็นการจำลองเพื่อการรับรู้เบื้องต้น
             ควรอ้างอิงประกาศจากหน่วยงานรัฐเป็นหลัก
@@ -407,6 +209,22 @@
         },
         { name: "แนวชายแดน จ.จันทบุรี", lat: 12.6, lng: 102.2 },
         { name: "ด่านบ้านหาดเล็ก จ.ตราด", lat: 11.75, lng: 102.9 },
+      ];
+
+      // ------------ DATA: จุดปะทะจากข่าว -------------
+      const CONFLICT_POINTS = [
+        { name: "ปราสาทตาควาย", lat: 14.42, lng: 103.48 },
+        { name: "ปราสาทตาเมือนธม", lat: 14.33, lng: 103.59 },
+        { name: "ภูผี", lat: 14.5, lng: 104.9 },
+        { name: "ภูมะเขือ", lat: 14.51, lng: 104.92 },
+        { name: "ช่องบก", lat: 14.63, lng: 104.8 },
+        { name: "ช่องจอม", lat: 14.42, lng: 103.51 },
+        { name: "ช่องอานม้า", lat: 14.42, lng: 104.65 },
+        { name: "เขาพระวิหาร", lat: 14.39, lng: 104.68 },
+        { name: "เขาสัตตะโสม", lat: 14.4, lng: 104.74 },
+        { name: "อ.ตาพระยา", lat: 13.76, lng: 102.52 },
+        { name: "อ.โคกสูง", lat: 13.73, lng: 102.48 },
+        { name: "บ้านชำราก", lat: 12.17, lng: 102.57 },
       ];
 
       function deg2rad(deg) {
@@ -436,6 +254,7 @@
               "คุณอยู่ในระยะเสี่ยงสูงจากอาวุธ BM-21, RM-70 และปืนใหญ่อื่น ๆ (ควรติดตามประกาศทางการและเตรียมแผนอพยพฉุกเฉิน)",
           };
         }
+
         if (distanceKm <= 60) {
           return {
             level: "warning",
@@ -443,6 +262,7 @@
               "คุณอยู่ในแนวเฝ้าระวังผลกระทบจากชายแดน (ควรติดตามข่าวจากหน่วยงานรัฐอย่างใกล้ชิด)",
           };
         }
+
         return {
           level: "safe",
           message:
@@ -491,7 +311,9 @@
 
         document.getElementById("coords").innerText = "";
         document.getElementById("borderName").innerText = "";
-        document.getElementById("distance").innerText = "";
+        document.getElementById("borderDistance").innerText = "";
+        document.getElementById("conflictName").innerText = "";
+        document.getElementById("conflictDistance").innerText = "";
 
         const riskChip = document.getElementById("riskChip");
         riskChip.textContent = "ปลอดภัย";
@@ -499,6 +321,7 @@
 
         const riskEl = document.getElementById("riskText");
         riskEl.innerText = "";
+        riskEl.className = "risk-text safe";
       }
 
       // ---------- GPS ----------
@@ -540,28 +363,55 @@
         checkLocation(lat, lng);
       }
 
-      // ---------- คำนวณบน client เลย ----------
+      // ---------- คำนวณบน client ----------
       function checkLocation(lat, lng) {
         // หา border ที่ใกล้ที่สุด
-        let nearest = null;
-        let minD = Infinity;
+        let nearestBorder = null;
+        let minBorderD = Infinity;
 
         for (const p of BORDER_POINTS) {
           const d = haversineDistanceKm(lat, lng, p.lat, p.lng);
-          if (d < minD) {
-            minD = d;
-            nearest = p;
+          if (d < minBorderD) {
+            minBorderD = d;
+            nearestBorder = p;
           }
         }
 
-        const risk = evaluateRisk(minD);
+        // หา conflict ที่ใกล้ที่สุด
+        let nearestConflict = null;
+        let minConflictD = Infinity;
+
+        for (const c of CONFLICT_POINTS) {
+          const d = haversineDistanceKm(lat, lng, c.lat, c.lng);
+          if (d < minConflictD) {
+            minConflictD = d;
+            nearestConflict = c;
+          }
+        }
+
+        // ประเมินความเสี่ยงจากค่าที่ “อันตรายที่สุด”
+        const riskBorder = evaluateRisk(minBorderD);
+        const riskConflict = evaluateRisk(minConflictD);
+
+        const rank = { safe: 1, warning: 2, danger: 3 };
+        const risk =
+          rank[riskConflict.level] >= rank[riskBorder.level]
+            ? riskConflict
+            : riskBorder;
 
         // อัปเดต UI
         document.getElementById("result").style.display = "block";
         document.getElementById("coords").innerText =
           lat.toFixed(5) + ", " + lng.toFixed(5);
-        document.getElementById("borderName").innerText = nearest?.name || "-";
-        document.getElementById("distance").innerText = minD.toFixed(2);
+        document.getElementById("borderName").innerText =
+          nearestBorder?.name || "-";
+        document.getElementById("borderDistance").innerText =
+          minBorderD.toFixed(2);
+
+        document.getElementById("conflictName").innerText =
+          nearestConflict?.name || "-";
+        document.getElementById("conflictDistance").innerText =
+          minConflictD.toFixed(2);
 
         const riskChip = document.getElementById("riskChip");
         const riskEl = document.getElementById("riskText");
@@ -574,9 +424,11 @@
         } else {
           riskChip.textContent = "นอกแนวเฝ้าระวังหลัก";
         }
-        riskEl.innerText = risk.message || "";
 
-        showSuccessToast("คำนวณระยะจากชายแดนเรียบร้อย");
+        riskEl.innerText = risk.message || "";
+        riskEl.className = "risk-text " + (risk.level || "safe");
+
+        showSuccessToast("คำนวณระยะจากชายแดนและจุดปะทะเรียบร้อย");
       }
     </script>
   </body>

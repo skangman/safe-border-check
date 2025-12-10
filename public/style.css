@@ -1,0 +1,357 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f5e9 0%, #f5f5f5 40%, #f5f5f5 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.page {
+  width: 100%;
+  max-width: 540px;
+  padding: 16px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.logo-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  background: #4caf50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 40px;
+  margin: 4px auto 8px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 22px;
+  margin: 6px 0 4px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 18px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #d0d0d0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.18);
+}
+
+button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 999px;
+  background: #2e7d32;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+button:active {
+  opacity: 0.9;
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: #b0bec5;
+  color: #102027;
+}
+
+.btn-outline {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.small {
+  font-size: 12px;
+  color: #777;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #e0e0e0;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-title span.icon {
+  font-size: 17px;
+}
+
+.result-distance {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1976d2;
+}
+
+.result-distance-small {
+  font-size: 16px;
+  font-weight: 600;
+  color: #455a64;
+}
+
+.risk-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.risk-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.risk-chip.danger {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.risk-chip.warning {
+  background: #fff8e1;
+  color: #ef6c00;
+}
+
+.risk-chip.safe {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.risk-text {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.risk-text.danger {
+  color: #c62828;
+  font-weight: 600;
+}
+
+.risk-text.warning {
+  color: #ef6c00;
+  font-weight: 600;
+}
+
+.risk-text.safe {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #eeeeee;
+  margin: 16px 0 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: #eceff1;
+  color: #37474f;
+  border: 1px solid #cfd8dc;
+}
+
+.chip-strong {
+  background: #ffebee;
+  border-color: #ffcdd2;
+  color: #b71c1c;
+  font-weight: 600;
+}
+
+.watch-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #424242;
+}
+
+.watch-list li {
+  margin-bottom: 4px;
+  display: flex;
+  gap: 6px;
+}
+
+.watch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+
+.watch-dot.red {
+  background: #d32f2f;
+}
+
+.watch-dot.orange {
+  background: #f57c00;
+}
+
+.watch-dot.brown {
+  background: #6d4c41;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+}
+
+.label-strong {
+  font-weight: 700;
+  color: #1b1b1b;
+  font-size: 15px;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 18px 14px 16px;
+  }
+}
+
+/* การ์ดผลลัพธ์ */
+.info-card {
+  background: #f1f8e9;
+  border-left: 4px solid #7cb342;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.info-label {
+  font-size: 13px;
+  color: #558b2f;
+}
+
+.info-value {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: #2e7d32;
+}
+
+/* การ์ดกันเต็ม */
+.result-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  margin-bottom: 14px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.red {
+  background: #d32f2f;
+}
+.dot.orange {
+  background: #ff9800;
+}
+
+.card-body .value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #37474f;
+  margin-bottom: 4px;
+}
+
+.distance {
+  font-size: 14px;
+  color: #666;
+}
+
+.km-number {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1976d2;
+}
+
+/* กล่องสรุปความเสี่ยง */
+.risk-display {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.risk-text {
+  margin-top: 6px;
+  font-size: 14px;
+}

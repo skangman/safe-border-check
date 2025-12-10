@@ -9,35 +9,38 @@ app.use(express.json());
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// ให้เสิร์ฟไฟล์ index.html จากโฟลเดอร์ public
+// เสิร์ฟไฟล์ static จากโฟลเดอร์ public
 app.use(express.static(path.join(__dirname, "public")));
 
 // ----------------- จุดอ้างอิงชายแดน (แนวเฝ้าระวัง 7 จังหวัด) -----------------
 const BORDER_POINTS = [
-  // สระแก้ว – ด่านบ้านคลองลึก อ.อรัญประเทศ
   {
     name: "ด่านบ้านคลองลึก อ.อรัญประเทศ จ.สระแก้ว",
     lat: 13.68778,
     lng: 102.50611,
   },
-
-  // บุรีรัมย์ – โซนบ้านกรวดใกล้แนวเขตแดน
   { name: "แนวชายแดน อ.บ้านกรวด จ.บุรีรัมย์", lat: 14.42, lng: 103.2 },
-
-  // สุรินทร์ – ช่องจอม / ด่าน ต.ด่าน อ.กาบเชิง
   { name: "ด่านช่องจอม อ.กาบเชิง จ.สุรินทร์", lat: 14.42, lng: 103.51 },
-
-  // ศรีสะเกษ – ช่องสะงำ / แนวเขาพระวิหาร
   { name: "ด่านช่องสะงำ จ.ศรีสะเกษ", lat: 14.4, lng: 104.73 },
-
-  // อุบลราชธานี – โซนโดมประดิษฐ์ อ.น้ำยืน
   { name: "ต.โดมประดิษฐ์ อ.น้ำยืน จ.อุบลราชธานี", lat: 14.43, lng: 105.1 },
-
-  // จันทบุรี – ชายแดนฝั่งโป่งน้ำร้อน / บ้านแหลม (ใช้ค่าประมาณ)
   { name: "แนวชายแดน จ.จันทบุรี", lat: 12.6, lng: 102.2 },
-
-  // ตราด – ด่านบ้านหาดเล็ก อ.คลองใหญ่
   { name: "ด่านบ้านหาดเล็ก จ.ตราด", lat: 11.75, lng: 102.9 },
+];
+
+// ----------------- จุดปะทะตามข่าว -----------------
+const CONFLICT_POINTS = [
+  { name: "ปราสาทตาควาย", lat: 14.42, lng: 103.48 },
+  { name: "ปราสาทตาเมือนธม", lat: 14.33, lng: 103.59 },
+  { name: "ภูผี", lat: 14.5, lng: 104.9 },
+  { name: "ภูมะเขือ", lat: 14.51, lng: 104.92 },
+  { name: "ช่องบก", lat: 14.63, lng: 104.8 },
+  { name: "ช่องจอม", lat: 14.42, lng: 103.51 },
+  { name: "ช่องอานม้า", lat: 14.42, lng: 104.65 },
+  { name: "เขาพระวิหาร", lat: 14.39, lng: 104.68 },
+  { name: "เขาสัตตะโสม", lat: 14.4, lng: 104.74 },
+  { name: "อ.ตาพระยา", lat: 13.76, lng: 102.52 },
+  { name: "อ.โคกสูง", lat: 13.73, lng: 102.48 },
+  { name: "บ้านชำราก", lat: 12.17, lng: 102.57 },
 ];
 
 // ----------------- helper: คำนวณระยะห่าง -----------------
@@ -60,11 +63,9 @@ function haversineDistanceKm(lat1, lng1, lat2, lng2) {
   return R * c;
 }
 
-// ----------------- helper: ประเมินความเสี่ยงตาม “แนวเฝ้าระวัง” -----------------
-// ปรับ threshold ได้ตามที่ต้องการ
+// ----------------- helper: ประเมินความเสี่ยง -----------------
 function evaluateRisk(distanceKm) {
   if (distanceKm <= 20) {
-    // ในระยะยิงตรงของจรวด BM-21 / RM-70 โดยประมาณ
     return {
       level: "danger",
       message:
@@ -73,7 +74,6 @@ function evaluateRisk(distanceKm) {
   }
 
   if (distanceKm <= 60) {
-    // โซน “แนวเฝ้าระวัง” ตามแผนที่เตือนภัย (แนวกระสุน/สะเก็ด)
     return {
       level: "warning",
       message:
@@ -81,7 +81,6 @@ function evaluateRisk(distanceKm) {
     };
   }
 
-  // นอกแนวเฝ้าระวังหลัก
   return {
     level: "safe",
     message:
@@ -107,23 +106,43 @@ app.post("/api/check-location", (req, res) => {
 
   // หา “จุดชายแดนที่ใกล้ที่สุด”
   let nearestBorder = null;
-  let minDistance = Infinity;
+  let minBorderDist = Infinity;
 
   for (const p of BORDER_POINTS) {
     const d = haversineDistanceKm(lat, lng, p.lat, p.lng);
-    if (d < minDistance) {
-      minDistance = d;
+    if (d < minBorderDist) {
+      minBorderDist = d;
       nearestBorder = p;
     }
   }
 
-  const risk = evaluateRisk(minDistance);
+  // หา “จุดปะทะที่ใกล้ที่สุด”
+  let nearestConflict = null;
+  let minConflictDist = Infinity;
+
+  for (const c of CONFLICT_POINTS) {
+    const d = haversineDistanceKm(lat, lng, c.lat, c.lng);
+    if (d < minConflictDist) {
+      minConflictDist = d;
+      nearestConflict = c;
+    }
+  }
+
+  const borderRisk = evaluateRisk(minBorderDist);
+  const conflictRisk = evaluateRisk(minConflictDist);
 
   return res.json({
     ok: true,
-    nearestBorder,
-    distanceKm: minDistance,
-    risk,
+    border: {
+      nearestBorder,
+      distanceKm: minBorderDist,
+      risk: borderRisk,
+    },
+    conflict: {
+      nearestConflict,
+      distanceKm: minConflictDist,
+      risk: conflictRisk,
+    },
   });
 });
 
