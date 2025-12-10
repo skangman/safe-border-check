@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>เช็คระยะปลอดภัยจากชายแดน</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(
+          180deg,
+          #e8f5e9 0%,
+          #f5f5f5 40%,
+          #f5f5f5 100%
+        );
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 540px;
+        padding: 16px;
+      }
+
+      .card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 20px 18px 18px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .logo-icon {
+        width: 84px;
+        height: 84px;
+        border-radius: 24px;
+        background: #4caf50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 40px;
+        margin: 4px auto 8px;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 22px;
+        margin: 6px 0 4px;
+      }
+
+      .subtitle {
+        text-align: center;
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 18px;
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: 500;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 11px;
+        border: 1px solid #d0d0d0;
+        border-radius: 10px;
+        font-size: 15px;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #4caf50;
+        box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.18);
+      }
+
+      button {
+        width: 100%;
+        padding: 11px;
+        border: none;
+        border-radius: 999px;
+        background: #2e7d32;
+        color: #fff;
+        font-size: 15px;
+        cursor: pointer;
+        margin-bottom: 8px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+      }
+
+      button:active {
+        opacity: 0.9;
+        transform: translateY(1px);
+      }
+
+      .btn-secondary {
+        background: #b0bec5;
+        color: #102027;
+      }
+
+      .btn-outline {
+        background: #e8f5e9;
+        color: #1b5e20;
+      }
+
+      .small {
+        font-size: 12px;
+        color: #777;
+        margin-top: 4px;
+        text-align: center;
+      }
+
+      .section {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px dashed #e0e0e0;
+      }
+
+      .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .section-title span.icon {
+        font-size: 17px;
+      }
+
+      .result-distance {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1976d2;
+      }
+
+      .risk-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0 4px;
+      }
+
+      .risk-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .risk-chip.danger {
+        background: #ffebee;
+        color: #c62828;
+      }
+
+      .risk-chip.warning {
+        background: #fff8e1;
+        color: #ef6c00;
+      }
+
+      .risk-chip.safe {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+
+      .risk-text {
+        font-size: 14px;
+        color: #444;
+        margin-top: 2px;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #eeeeee;
+        margin: 16px 0 14px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+
+      .chip {
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        background: #eceff1;
+        color: #37474f;
+        border: 1px solid #cfd8dc;
+      }
+
+      .chip-strong {
+        background: #ffebee;
+        border-color: #ffcdd2;
+        color: #b71c1c;
+        font-weight: 600;
+      }
+
+      .watch-list {
+        list-style: none;
+        padding: 0;
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: #424242;
+      }
+
+      .watch-list li {
+        margin-bottom: 4px;
+        display: flex;
+        gap: 6px;
+      }
+
+      .watch-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-top: 6px;
+      }
+
+      .watch-dot.red {
+        background: #d32f2f;
+      }
+
+      .watch-dot.orange {
+        background: #f57c00;
+      }
+
+      .watch-dot.brown {
+        background: #6d4c41;
+      }
+
+      .footer-note {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #888;
+        text-align: center;
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          padding: 18px 14px 16px;
+        }
+      }
+    </style>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="card">
+        <div class="logo-icon">🏠</div>
+        <h1>เช็คระยะปลอดภัยจากชายแดน</h1>
+        <div class="subtitle">
+          เครื่องมือจำลองเพื่อประเมินระยะห่างจากแนวชายแดนไทย–กัมพูชา
+        </div>
+
+        <!-- กรอกพิกัดเอง -->
+        <div class="field">
+          <label for="latInput">ละติจูด (Lat)</label>
+          <input
+            id="latInput"
+            type="text"
+            placeholder="เช่น 14.3629"
+            inputmode="decimal"
+          />
+        </div>
+
+        <div class="field">
+          <label for="lngInput">ลองจิจูด (Lng)</label>
+          <input
+            id="lngInput"
+            type="text"
+            placeholder="เช่น 102.8591"
+            inputmode="decimal"
+          />
+        </div>
+
+        <button onclick="checkFromInput()">เช็คระยะจากตำแหน่งที่กรอก</button>
+        <button class="btn-secondary" onclick="clearForm()">ล้างข้อมูล</button>
+
+        <hr />
+
+        <!-- ใช้ GPS -->
+        <button class="btn-outline" onclick="checkCurrentLocation()">
+          ใช้ตำแหน่งที่อยู่ปัจจุบัน (GPS)
+        </button>
+        <div class="small">ทำงานได้บน HTTPS หรือ <code>localhost</code></div>
+
+        <!-- ผลลัพธ์ -->
+        <div class="section" id="result" style="display: none">
+          <div class="section-title">
+            <span class="icon">📍</span><span>ผลการคำนวณตำแหน่งของคุณ</span>
+          </div>
+          <p style="margin: 4px 0">
+            ตำแหน่งของคุณ (lat, lng):
+            <strong><span id="coords"></span></strong>
+          </p>
+          <p style="margin: 4px 0">
+            ชายแดนที่ใกล้ที่สุด:
+            <strong><span id="borderName"></span></strong>
+          </p>
+          <p style="margin: 4px 0 6px">
+            ระยะห่างจากชายแดน:
+            <span class="result-distance" id="distance"></span> กม.
+          </p>
+
+          <div class="risk-line">
+            <span id="riskChip" class="risk-chip safe">ปลอดภัย</span>
+          </div>
+          <p id="riskText" class="risk-text"></p>
+        </div>
+
+        <!-- พื้นที่เฝ้าระวังแนวชายแดน -->
+        <div class="section">
+          <div class="section-title">
+            <span class="icon">⚠️</span
+            ><span>พื้นที่เฝ้าระวังตามแนวชายแดน</span>
+          </div>
+
+          <div class="chips">
+            <span class="chip-strong">แนวชายแดนไทย–กัมพูชา</span>
+            <span class="chip">สระแก้ว</span>
+            <span class="chip">บุรีรัมย์</span>
+            <span class="chip">สุรินทร์</span>
+            <span class="chip">ศรีสะเกษ</span>
+            <span class="chip">อุบลราชธานี</span>
+            <span class="chip">จันทบุรี</span>
+            <span class="chip">ตราด</span>
+          </div>
+
+          <ul class="watch-list">
+            <li>
+              <span class="watch-dot red"></span>
+              <span>จ.สระแก้ว – ด่านบ้านคลองลึก อ.อรัญประเทศ</span>
+            </li>
+            <li>
+              <span class="watch-dot red"></span>
+              <span>จ.บุรีรัมย์ – แนวชายแดน อ.บ้านกรวด</span>
+            </li>
+            <li>
+              <span class="watch-dot red"></span>
+              <span>จ.สุรินทร์ – ด่านช่องจอม ต.ด่าน อ.กาบเชิง</span>
+            </li>
+            <li>
+              <span class="watch-dot red"></span>
+              <span>จ.ศรีสะเกษ – ช่องสะงำ / แนวเขาพระวิหาร</span>
+            </li>
+            <li>
+              <span class="watch-dot red"></span>
+              <span>จ.อุบลราชธานี – ต.โดมประดิษฐ์ อ.น้ำยืน</span>
+            </li>
+            <li>
+              <span class="watch-dot orange"></span>
+              <span>จ.จันทบุรี – แนวชายแดน อ.โป่งน้ำร้อน / บ้านแหลม</span>
+            </li>
+            <li>
+              <span class="watch-dot brown"></span>
+              <span>จ.ตราด – ด่านบ้านหาดเล็ก อ.คลองใหญ่</span>
+            </li>
+          </ul>
+
+          <div class="footer-note">
+            ข้อมูลเป็นการจำลองเพื่อการรับรู้เบื้องต้น
+            ควรอ้างอิงประกาศจากหน่วยงานรัฐเป็นหลัก
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ------------ DATA: จุดแนวชายแดน -------------
+      const BORDER_POINTS = [
+        {
+          name: "ด่านบ้านคลองลึก อ.อรัญประเทศ จ.สระแก้ว",
+          lat: 13.68778,
+          lng: 102.50611,
+        },
+        { name: "แนวชายแดน อ.บ้านกรวด จ.บุรีรัมย์", lat: 14.42, lng: 103.2 },
+        { name: "ด่านช่องจอม อ.กาบเชิง จ.สุรินทร์", lat: 14.42, lng: 103.51 },
+        { name: "ด่านช่องสะงำ จ.ศรีสะเกษ", lat: 14.4, lng: 104.73 },
+        {
+          name: "ต.โดมประดิษฐ์ อ.น้ำยืน จ.อุบลราชธานี",
+          lat: 14.43,
+          lng: 105.1,
+        },
+        { name: "แนวชายแดน จ.จันทบุรี", lat: 12.6, lng: 102.2 },
+        { name: "ด่านบ้านหาดเล็ก จ.ตราด", lat: 11.75, lng: 102.9 },
+      ];
+
+      function deg2rad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      function haversineDistanceKm(lat1, lng1, lat2, lng2) {
+        const R = 6371;
+        const dLat = deg2rad(lat2 - lat1);
+        const dLng = deg2rad(lng2 - lng1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(deg2rad(lat1)) *
+            Math.cos(deg2rad(lat2)) *
+            Math.sin(dLng / 2) *
+            Math.sin(dLng / 2);
+
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+      }
+
+      function evaluateRisk(distanceKm) {
+        if (distanceKm <= 20) {
+          return {
+            level: "danger",
+            message:
+              "คุณอยู่ในระยะเสี่ยงสูงจากอาวุธ BM-21, RM-70 และปืนใหญ่อื่น ๆ (ควรติดตามประกาศทางการและเตรียมแผนอพยพฉุกเฉิน)",
+          };
+        }
+        if (distanceKm <= 60) {
+          return {
+            level: "warning",
+            message:
+              "คุณอยู่ในแนวเฝ้าระวังผลกระทบจากชายแดน (ควรติดตามข่าวจากหน่วยงานรัฐอย่างใกล้ชิด)",
+          };
+        }
+        return {
+          level: "safe",
+          message:
+            "คุณอยู่นอกแนวเฝ้าระวังหลักตามข้อมูลตัวอย่างนี้ แต่ควรติดตามข่าวสารจากหน่วยงานรัฐเสมอ",
+        };
+      }
+
+      // ------------ SweetAlert helpers ------------
+      function showError(title, text) {
+        Swal.fire({
+          icon: "error",
+          title,
+          text,
+          confirmButtonText: "ตกลง",
+        });
+      }
+
+      function showWarning(title, text) {
+        Swal.fire({
+          icon: "warning",
+          title,
+          text,
+          confirmButtonText: "รับทราบ",
+        });
+      }
+
+      function showSuccessToast(msg) {
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "success",
+          title: msg,
+          showConfirmButton: false,
+          timer: 2000,
+          timerProgressBar: true,
+        });
+      }
+
+      // ---------- ล้างข้อมูล ----------
+      function clearForm() {
+        document.getElementById("latInput").value = "";
+        document.getElementById("lngInput").value = "";
+
+        const result = document.getElementById("result");
+        result.style.display = "none";
+
+        document.getElementById("coords").innerText = "";
+        document.getElementById("borderName").innerText = "";
+        document.getElementById("distance").innerText = "";
+
+        const riskChip = document.getElementById("riskChip");
+        riskChip.textContent = "ปลอดภัย";
+        riskChip.className = "risk-chip safe";
+
+        const riskEl = document.getElementById("riskText");
+        riskEl.innerText = "";
+      }
+
+      // ---------- GPS ----------
+      function checkCurrentLocation() {
+        if (!("geolocation" in navigator)) {
+          showError(
+            "อุปกรณ์ไม่รองรับ GPS",
+            "เบราว์เซอร์หรืออุปกรณ์นี้ไม่รองรับการอ่านตำแหน่งปัจจุบัน"
+          );
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            checkLocation(pos.coords.latitude, pos.coords.longitude);
+          },
+          () =>
+            showError(
+              "ไม่สามารถดึงตำแหน่งได้",
+              "กรุณาลองใหม่อีกครั้ง หรือเช็คสิทธิ์การเข้าถึงตำแหน่ง"
+            ),
+          { enableHighAccuracy: true }
+        );
+      }
+
+      // ---------- กรอกเอง ----------
+      function checkFromInput() {
+        const lat = parseFloat(document.getElementById("latInput").value);
+        const lng = parseFloat(document.getElementById("lngInput").value);
+
+        if (isNaN(lat) || isNaN(lng)) {
+          showWarning(
+            "ข้อมูลไม่ถูกต้อง",
+            "กรุณากรอกละติจูดและลองจิจูดเป็นตัวเลข เช่น 14.3629 และ 102.8591"
+          );
+          return;
+        }
+
+        checkLocation(lat, lng);
+      }
+
+      // ---------- คำนวณบน client เลย ----------
+      function checkLocation(lat, lng) {
+        // หา border ที่ใกล้ที่สุด
+        let nearest = null;
+        let minD = Infinity;
+
+        for (const p of BORDER_POINTS) {
+          const d = haversineDistanceKm(lat, lng, p.lat, p.lng);
+          if (d < minD) {
+            minD = d;
+            nearest = p;
+          }
+        }
+
+        const risk = evaluateRisk(minD);
+
+        // อัปเดต UI
+        document.getElementById("result").style.display = "block";
+        document.getElementById("coords").innerText =
+          lat.toFixed(5) + ", " + lng.toFixed(5);
+        document.getElementById("borderName").innerText = nearest?.name || "-";
+        document.getElementById("distance").innerText = minD.toFixed(2);
+
+        const riskChip = document.getElementById("riskChip");
+        const riskEl = document.getElementById("riskText");
+
+        riskChip.className = "risk-chip " + (risk.level || "safe");
+        if (risk.level === "danger") {
+          riskChip.textContent = "โซนเสี่ยงสูง";
+        } else if (risk.level === "warning") {
+          riskChip.textContent = "แนวเฝ้าระวัง";
+        } else {
+          riskChip.textContent = "นอกแนวเฝ้าระวังหลัก";
+        }
+        riskEl.innerText = risk.message || "";
+
+        showSuccessToast("คำนวณระยะจากชายแดนเรียบร้อย");
+      }
+    </script>
+  </body>
+</html>
